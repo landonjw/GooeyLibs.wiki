@@ -11,9 +11,9 @@ Button button = Button.builder()
         .onClick(() -> doStuff())
         .build();
 ```
-![Picture of resulting button](https://i.imgur.com/yrMVPcV.png)
+This button will look like the image below, and invoke `doStuff()` when the button is clicked.
 
-This button will look like the image above, and invoke `doStuff()` when the button is clicked.
+![Picture of resulting button](https://i.imgur.com/yrMVPcV.png)
 
 ## Button Types
 
