@@ -9,3 +9,5 @@ My API is intended to be builder oriented for easy construction of complex pages
 
 There are additional plans to incorporate a text API in the future to assist in making interactive text
 in Forge. If you have any questions or issues regarding this library, you can contact me at my development discord channel [here](https://discord.gg/fsNq4Jz).
+
+This library is intended to be used as a dependency, shaded, or coped from directly, and it is encouraged to copy or modify it in any form as per it's licensing.
