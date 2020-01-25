@@ -47,3 +47,15 @@ In the builder you have the following methods for changing the display of the te
     * `square(0, 0, 3, Button.of(new ItemStack(Items.Dirt)))` will produce the result below:
 
         ![Picture with result of square code](https://i.imgur.com/8o2w4eU.png)
+* `rectangle(int startRow, int startColumn, int length, int width, Button button)` Fills a rectangle with a button.
+    * `rectangle(int 0, int 0, int 2, 4, Button.of(new ItemStack(Items.Dirt)))` will produce the result below:
+
+        ![Picture with result of rectangle code](https://i.imgur.com/c9Hg78U.png)
+* `border(int startRow, int startColumn, int length, int width, Button button)` Creates a border with a button.
+    * ` border(0, 0, 3, 9, Button.of(new ItemStack(Items.Dirt)))` will produce the result below:
+
+        ![Picture with result of border code](https://i.imgur.com/D6yyURE.png)
+* `fill(Button button)` Fills any empty slots on the template with a button.
+    * `fill(Button.of(new ItemStack(Items.Dirt)))` will produce the result below:
+
+        ![Picture with result of fill code](https://i.imgur.com/smuq1ds.png)
