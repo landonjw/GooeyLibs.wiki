@@ -6,7 +6,8 @@ These can be reused several times on several different pages, and is encouraged 
 ## ButtonAction
 A button action is instantiated any time a button is clicked in a Gooey interface. This provides context to button's `onClick` methods.
 An example use of ButtonAction is
-```Button button = GooeyButton.builder()
+```
+Button button = GooeyButton.builder()
         .display(new ItemStack(Items.DIAMOND))
         .onClick((action) -> {
             EntityPlayerMP player = action.getPlayer();
@@ -55,7 +56,7 @@ In this example, the first slot in the player's inventory will display whatever 
 ## RateLimitedButton
 A button that decorates another `Button` to allow for enforcing rate limits. If the page is shared, this rate limit is shared among both users.
 An example of creating a `RateLimitedButton` is:
-```
+```java
 Button base = GooeyButton.builder()
     .display(new ItemStack(Items.DIAMOND))
     .onClick(() -> System.out.println("Hello"))
