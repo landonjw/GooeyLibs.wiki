@@ -29,4 +29,5 @@ Template template = ChestTemplate.builder(6) // Defines a chest template with 6 
     .build();
 ```
 This example will produce a template with the following results
+
 ![](https://i.imgur.com/FpJGIbv.png)
