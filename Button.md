@@ -68,3 +68,30 @@ RateLimitedButton button = RateLimitedButton.builder()
     .build();
 ```
 In this example, when the rate limited button is clicked it will print "Hello". This button will only allow for "Hello" to be printed 3 times every 10 seconds. If it is pressed more than 3 times, it will not execute the code.
+
+## Custom Buttons
+You are able to implement custom buttons through the use of `ButtonBase`. This allows for storing any additional state and behaviour on the button itself and prevents any complex cases with the functional use of the API. An example of implementing this class is:
+```java
+public class ExampleButton extends ButtonBase {
+
+    private boolean active;
+
+    protected ExampleButton() {
+        super(new ItemStack(Items.DIAMOND));
+    }
+
+    @Override
+    public void onClick(@Nonnull ButtonAction action) {
+        if(active) {
+            setDisplay(new ItemStack(Items.DIAMOND));
+        }
+        else{
+            setDisplay(new ItemStack(Items.EMERALD));
+        }
+        active = !active;
+    }
+
+}
+```
+In this example, the button will change items depending on internal state, whenever it is clicked. 
+This button can then be added to templates of any type.
