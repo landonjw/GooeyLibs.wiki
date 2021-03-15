@@ -2,6 +2,7 @@
 A button represents an item on the page, and can have behavior that will be invoked when the button is clicked.
 These can be reused several times on several different pages, and is encouraged to do so.
 
+
 ## ButtonAction
 A button action is instantiated any time a button is clicked in a Gooey interface. This provides context to button's `onClick` methods.
 An example use of ButtonAction is
@@ -16,6 +17,7 @@ An example use of ButtonAction is
         })
         .build();
 ```
+
 
 ## GooeyButton
 The base button implementation in GooeyLibs.
@@ -32,10 +34,11 @@ This button will look like the image below, and invoke `doStuff()` when the butt
 
 ![Picture of resulting button](https://i.imgur.com/yrMVPcV.png)
 
+
 ## InventoryListenerButton
 A button that is used to interact with the player's inventory while a Gooey Page is open. This should only be used in the `InventoryTemplate`.
 This decorates another `Button` and takes on the display of the current inventory slot but will allow for adding extra functionality on slot click.
-An example of the creating and using a `InventoryListenerButton` is:
+An example of creating and using a `InventoryListenerButton` is:
 ```
 Button base = GooeyButton.builder()
     .display(new ItemStack(Items.DIAMOND))
@@ -47,3 +50,20 @@ InventoryTemplate template = InventoryTemplate.builder()
     .build();
 ```
 In this example, the first slot in the player's inventory will display whatever is in the player's actual inventory, but when clicked, will print out "Hello".
+
+
+## RateLimitedButton
+A button that decorates another `Button` to allow for enforcing rate limits. If the page is shared, this rate limit is shared among both users.
+An example of creating a `RateLimitedButton` is:
+```
+Button base = GooeyButton.builder()
+    .display(new ItemStack(Items.DIAMOND))
+    .onClick(() -> System.out.println("Hello"))
+    .build();
+RateLimitedButton button = RateLimitedButton.builder()
+    .button(base)
+    .limit(3)
+    .interval(10, TimeUnit.SECONDS)
+    .build();
+```
+In this example, when the rate limited button is clicked it will print "Hello". This button will only allow for "Hello" to be printed 3 times every 10 seconds. If it is pressed more than 3 times, it will not execute the code.
