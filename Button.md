@@ -19,7 +19,7 @@ An example use of ButtonAction is
 
 ## GooeyButton
 The base button implementation in GooeyLibs.
-An example of the creation of a button is:
+An example of the creation of a `GooeyButton` is:
 ```
 Button button = GooeyButton.builder()
         .display(new ItemStack(Items.DIAMOND))
@@ -31,3 +31,19 @@ Button button = GooeyButton.builder()
 This button will look like the image below, and invoke `doStuff()` when the button is clicked.
 
 ![Picture of resulting button](https://i.imgur.com/yrMVPcV.png)
+
+## InventoryListenerButton
+A button that is used to interact with the player's inventory while a Gooey Page is open. This should only be used in the `InventoryTemplate`.
+This decorates another `Button` and takes on the display of the current inventory slot but will allow for adding extra functionality on slot click.
+An example of the creating and using a `InventoryListenerButton` is:
+```
+Button base = GooeyButton.builder()
+    .display(new ItemStack(Items.DIAMOND))
+    .onClick(() -> System.out.println("Hello"))
+    .build();
+InventoryListenerButton button = new InventoryListenerButton(base);
+InventoryTemplate template = InventoryTemplate.builder()
+    .set(0, button)
+    .build();
+```
+In this example, the first slot in the player's inventory will display whatever is in the player's actual inventory, but when clicked, will print out "Hello".
