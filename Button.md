@@ -2,11 +2,13 @@
 A button represents an item on the page, and can have behavior that will be invoked when the button is clicked.
 These can be reused several times on several different pages, and is encouraged to do so.
 
+## GooeyButton
+The base button implementation in GooeyLibs.
 An example of the creation of a button is:
 ```
-Button button = Button.builder()
-        .item(new ItemStack(Items.DIAMOND))
-        .displayName("Hello")
+Button button = GooeyButton.builder()
+        .display(new ItemStack(Items.DIAMOND))
+        .title("Hello")
         .lore(Arrays.asList("Line 1", "Line 2"))
         .onClick(() -> doStuff())
         .build();
