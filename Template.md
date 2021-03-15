@@ -30,4 +30,4 @@ Template template = ChestTemplate.builder(6) // Defines a chest template with 6 
 ```
 This example will produce a template with the following results
 
-![](https://i.imgur.com/FpJGIbv.png)
+![](https://i.imgur.com/7iqt2Vz.png)
