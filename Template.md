@@ -60,7 +60,7 @@ This example will produce a template with the following results
 
 ## CraftingTableTemplate
 
-An example of using a `BrewingStandTemplate` is:
+An example of using a `CraftingTableTemplate` is:
 ```java
         GooeyButton diamond = GooeyButton.builder()
                 .display(new ItemStack(Items.DIAMOND))
@@ -79,11 +79,33 @@ An example of using a `BrewingStandTemplate` is:
                 .setGrid(0, 0, emerald) // Applies dirt button to first row and first column in crafting grid
                 .setResultItem(diamond) // Sets the resulting slot to diamond button
                 .build();
-
-        GooeyPage page = GooeyPage.builder()
-                .template(template)
-                .build();
 ```
 This example will produce a template with the following results
 
 ![](https://i.imgur.com/VPpQ8Tn.png)
+
+## DispenserTemplate
+
+An example of using a `DispenserTemplate` is:
+```java
+        GooeyButton diamond = GooeyButton.builder()
+                .display(new ItemStack(Items.DIAMOND))
+                .build();
+
+        GooeyButton emerald = GooeyButton.builder()
+                .display(new ItemStack(Items.EMERALD))
+                .build();
+
+        GooeyButton dirt = GooeyButton.builder()
+                .display(new ItemStack(Blocks.DIRT))
+                .build();
+
+        DispenserTemplate template = DispenserTemplate.builder()
+                .fill(dirt) // Fills all slots that are empty with dirt button
+                .set(0, diamond) // Sets the first slot to diamond button
+                .set(0, 1, emerald) // Sets the slot in first row and second column to emerald button
+                .build();
+```
+This example will produce a template with the following results
+
+![](https://i.imgur.com/UOwTk2x.png)
