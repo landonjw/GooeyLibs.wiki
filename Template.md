@@ -54,4 +54,5 @@ An example of using a `BrewingStandTemplate` is:
 				.build();
 ```
 This example will produce a template with the following results
+
 ![](https://i.imgur.com/cvZmRm8.png)
