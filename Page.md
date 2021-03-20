@@ -17,26 +17,19 @@ This class has two methods for opening a page:
 
 An example of creating and sending a `GooeyPage` is:
 ```java
-        GooeyButton diamond = GooeyButton.builder()
-                .display(new ItemStack(Items.DIAMOND))
-                .build();
-
-        GooeyButton emerald = GooeyButton.builder()
-                .display(new ItemStack(Items.EMERALD))
-                .build();
-
-        GooeyButton dirt = GooeyButton.builder()
-                .display(new ItemStack(Blocks.DIRT))
-                .build();
-
-        ChestTemplate template = ChestTemplate.builder(6)
-                .fill(diamond)
-                .row(0, dirt)
-                .row(1, emerald)
-                .build();
-
         GooeyPage gooeyPage = GooeyPage.builder()
-                .template(template)
+                .template(template) // Defines the template to be used on the page
+                .title("Hello") // Defines the title of the container
+                .onClose((action) -> { // Defines the functionality that should occur when the page is closed
+                    Page page = action.getPage();
+                    EntityPlayerMP player = action.getPlayer();
+                    // Statements
+                })
+                .onOpen((action) -> { // Defines the functionality that should occur when the page is opened
+                    Page page = action.getPage();
+                    EntityPlayerMP player = action.getPlayer();
+                    // Statements
+                })
                 .build();
 
         UIManager.openUIForcefully((EntityPlayerMP) sender, gooeyPage);
