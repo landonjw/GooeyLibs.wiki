@@ -134,3 +134,28 @@ An example of using a `HopperTemplate` is:
 This example will produce a template with the following results
 
 ![](https://i.imgur.com/YbkbuHO.png)
+
+## FurnaceTemplate
+An example of using a `FurnaceTemplate` is:
+```java
+        GooeyButton diamond = GooeyButton.builder()
+                .display(new ItemStack(Items.DIAMOND))
+                .build();
+
+        GooeyButton emerald = GooeyButton.builder()
+                .display(new ItemStack(Items.EMERALD))
+                .build();
+
+        GooeyButton dirt = GooeyButton.builder()
+                .display(new ItemStack(Blocks.DIRT))
+                .build();
+
+        FurnaceTemplate template = FurnaceTemplate.builder()
+                .inputMaterial(diamond)
+                .outputMaterial(emerald)
+                .fuel(dirt)
+                .build();
+```
+This example will produce a template with the following results
+
+![](https://i.imgur.com/rQAHcrk.png)
