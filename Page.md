@@ -10,7 +10,8 @@ You can implement your own pages to add more fine-tuning by implementing the `Pa
 In order to send a page to a user, you should use the `UIManager`.
 This class has two methods for opening a page: 
 * `UIManager#openPageForcefully`: This will immediately open the page for the player. If they have a container already open, it is closed.
-*`UIManager#openPagePassively`: This will wait for any open container to be closed before opening the page.
+
+* `UIManager#openPagePassively`: This will wait for any open container to be closed before opening the page.
 
 ## GooeyPage
 
