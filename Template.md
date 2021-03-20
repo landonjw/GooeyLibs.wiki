@@ -109,3 +109,28 @@ An example of using a `DispenserTemplate` is:
 This example will produce a template with the following results
 
 ![](https://i.imgur.com/UOwTk2x.png)
+
+## HopperTemplate
+An example of using a `HopperTemplate` is:
+```java
+        GooeyButton diamond = GooeyButton.builder()
+                .display(new ItemStack(Items.DIAMOND))
+                .build();
+
+        GooeyButton emerald = GooeyButton.builder()
+                .display(new ItemStack(Items.EMERALD))
+                .build();
+
+        GooeyButton dirt = GooeyButton.builder()
+                .display(new ItemStack(Blocks.DIRT))
+                .build();
+
+        HopperTemplate template = HopperTemplate.builder()
+                .set(0, diamond)
+                .set(1, emerald)
+                .set(2, dirt)
+                .build();
+```
+This example will produce a template with the following results
+
+![](https://i.imgur.com/YbkbuHO.png)
