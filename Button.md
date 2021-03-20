@@ -37,14 +37,12 @@ This button will look like the image below, and invoke `doStuff()` when the butt
 
 ## InventoryListenerButton
 A button that is used to interact with the player's inventory while a Gooey Page is open. This should only be used in the `InventoryTemplate`.
-This decorates another `Button` and takes on the display of the current inventory slot but will allow for adding extra functionality on slot click.
+This will take on the display of the current inventory item but will allow for adding extra functionality on slot click.
 An example of creating and using a `InventoryListenerButton` is:
 ```java
-Button base = GooeyButton.builder()
-    .display(new ItemStack(Items.DIAMOND))
-    .onClick(() -> System.out.println("Hello"))
-    .build();
-InventoryListenerButton button = new InventoryListenerButton(base);
+InventoryListenerButton button = new InventoryListenerButton(() -> {
+    System.out.println("Hello world!");
+});
 InventoryTemplate template = InventoryTemplate.builder()
     .set(0, button)
     .build();
