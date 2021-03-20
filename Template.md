@@ -111,6 +111,7 @@ This example will produce a template with the following results
 ![](https://i.imgur.com/UOwTk2x.png)
 
 ## HopperTemplate
+
 An example of using a `HopperTemplate` is:
 ```java
         GooeyButton diamond = GooeyButton.builder()
@@ -136,6 +137,7 @@ This example will produce a template with the following results
 ![](https://i.imgur.com/YbkbuHO.png)
 
 ## FurnaceTemplate
+
 An example of using a `FurnaceTemplate` is:
 ```java
         GooeyButton diamond = GooeyButton.builder()
@@ -159,3 +161,41 @@ An example of using a `FurnaceTemplate` is:
 This example will produce a template with the following results
 
 ![](https://i.imgur.com/rQAHcrk.png)
+
+## InventoryTemplate
+
+An `InventoryTemplate` is a special template that is used to represent the player's inventory on a `Page`.
+This has an identical builder to the `ChestTemplate`.
+
+An example of using a `FurnaceTemplate` is:
+```java
+        GooeyButton diamond = GooeyButton.builder()
+                .display(new ItemStack(Items.DIAMOND))
+                .build();
+
+        GooeyButton emerald = GooeyButton.builder()
+                .display(new ItemStack(Items.EMERALD))
+                .build();
+
+        GooeyButton dirt = GooeyButton.builder()
+                .display(new ItemStack(Blocks.DIRT))
+                .build();
+
+        ChestTemplate template = ChestTemplate.builder(6)
+                .fill(diamond)
+                .build();
+
+        InventoryTemplate playerInvTemplate = InventoryTemplate.builder()
+                .row(1, diamond) // Sets the second row to diamond
+                .column(2, dirt) // Sets the third column to dirt
+                .set(0, 1, emerald) // Sets the slot in the first row and second column to emerald
+                .build();
+
+        GooeyPage gooeyPage = GooeyPage.builder()
+                .template(template)
+                .inventory(playerInvTemplate) // Adds the inventory template to the page
+                .build();
+```
+This example will produce a template with the following results
+
+![](https://i.imgur.com/AwHemoe.png)
