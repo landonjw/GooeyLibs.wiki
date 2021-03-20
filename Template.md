@@ -56,7 +56,7 @@ An example of using a `BrewingStandTemplate` is:
 ```
 This example will produce a template with the following results
 
-![](https://i.imgur.com/cvZmRm8.png)
+![](https://i.imgur.com/l40MJFI.png)
 
 ## CraftingTableTemplate
 
