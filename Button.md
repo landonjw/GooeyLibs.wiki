@@ -93,6 +93,21 @@ InventoryTemplate template = InventoryTemplate.builder()
 ```
 In this example, the first slot in the player's inventory will display whatever is in the player's actual inventory, but when clicked, will print out "Hello".
 
+## Updating a Button
+You can invoke `update` on a `ButtonBase` in order to have it update any changes to all players viewing the button.
+In default implementations, invoking the `setDisplay` method will automatically update the button for all viewers.
+
+An example of forcefully calling an update is
+```java
+GooeyButton button = GooeyButton.builder()
+    .display(new ItemStack(Items.DIAMOND))
+    .build();
+
+// Create page and send to player1 and player2
+
+button.update(); // This will send a call to update the button for player1 and player2.
+```
+
 ## Custom Buttons
 You are able to implement custom buttons through the use of `ButtonBase` or implementing `Button`. This allows for storing any additional state and behaviour on the button itself and prevents any complex cases with the functional use of the API. An example of implementing this class is:
 ```java
