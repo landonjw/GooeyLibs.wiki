@@ -78,8 +78,9 @@ The `PlaceholderButton` named `placeholder1` will default to an empty slot with 
 The `PlaceholderButton` named `placeholder2` will default to a diamond that prints "Hello" when clicked, when it is not replaced. 
 
 
-## InventoryListenerButton
-A button that is used to interact with the player's inventory while a Gooey Page is open. This should only be used in the `InventoryTemplate`.
+## Player Inventory Listeners
+An `InventoryListenerButton` is a `Button` that is used to interact with the player's inventory while a `Page` is open. 
+This should only be used in the `InventoryTemplate`.
 This will take on the display of the current inventory item but will allow for adding extra functionality on slot click.
 An example of creating and using a `InventoryListenerButton` is:
 ```java
@@ -93,7 +94,7 @@ InventoryTemplate template = InventoryTemplate.builder()
 In this example, the first slot in the player's inventory will display whatever is in the player's actual inventory, but when clicked, will print out "Hello".
 
 ## Custom Buttons
-You are able to implement custom buttons through the use of `ButtonBase`. This allows for storing any additional state and behaviour on the button itself and prevents any complex cases with the functional use of the API. An example of implementing this class is:
+You are able to implement custom buttons through the use of `ButtonBase` or implementing `Button`. This allows for storing any additional state and behaviour on the button itself and prevents any complex cases with the functional use of the API. An example of implementing this class is:
 ```java
 public class ExampleButton extends ButtonBase {
 
