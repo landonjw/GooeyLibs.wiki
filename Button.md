@@ -1,7 +1,6 @@
 A button represents an item on the page, and can have behavior that will be invoked when the button is clicked.
 These can be reused several times on several different pages, and is encouraged to do so.
 
-
 ## ButtonAction
 A button action is instantiated any time a button is clicked in a Gooey interface. This provides context to button's `onClick` methods.
 An example use of ButtonAction is
