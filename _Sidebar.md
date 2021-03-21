@@ -14,4 +14,3 @@
   * [Updating a Page]()
   * [Page Synchronization]()
   * [Pagination](https://github.com/landonjw/GooeyLibs/wiki/Pagination)
-* [Self Updating Items](https://github.com/landonjw/GooeyLibs/wiki/Self-Updating-Items)
