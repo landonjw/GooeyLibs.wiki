@@ -1,5 +1,7 @@
 An `InventoryTemplate` is a special template that is used to represent the player's inventory on a `Page`. This has an identical builder to the [ChestTemplate](https://github.com/landonjw/GooeyLibs/wiki/Standard-Templates#chesttemplate).
 
+This template is often used in conjunction to [InventoryListenerButtons](https://github.com/landonjw/GooeyLibs/wiki/Button#player-inventory-listeners) in order to mock the users inventory with additional logic when clicked.
+
 An example of using a `PlayerInventoryTemplate` is:
 ```java
         GooeyButton diamond = GooeyButton.builder()
