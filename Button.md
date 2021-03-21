@@ -32,6 +32,29 @@ Button button = GooeyButton.builder()
         .build();
 ```
 
+## Rate Limiting
+A `RateLimitedButton` is a special button that [decorates](https://en.wikipedia.org/wiki/Decorator_pattern) another `Button` implementation.
+This allows for wrapping the button and specifying a rate limit. When this limit is exceeded, it will no longer invoke the `onClick` methods provided.
+
+If a `RateLimitedButton` instance is shared among several templates, it's rate limit will also be shared.
+For example, if Player 1 clicks a `RateLimitedButton` with a limit of 3 clicks per 10 seconds, Player 2 will only be able to click twice in that time frame.
+
+An example of using a `RateLimitedButton` is:
+```java
+Button base = GooeyButton.builder()
+    .display(new ItemStack(Items.DIAMOND))
+    .onClick(() -> System.out.println("Hello world"))
+    .build();
+
+// Creates a rate limited button that can only be invoked 3 times every 10 seconds.
+RateLimitedButton button = RateLimitedButton.builder()
+    .button(base)
+    .limit(3)
+    .interval(10, TimeUnit.SECONDS)
+    .build();
+```
+In this example, when the rate limited button is clicked it will print "Hello world". This button will only allow for "Hello" to be printed 3 times every 10 seconds. If it is pressed more than 3 times, it will not execute the code.
+
 ## InventoryListenerButton
 A button that is used to interact with the player's inventory while a Gooey Page is open. This should only be used in the `InventoryTemplate`.
 This will take on the display of the current inventory item but will allow for adding extra functionality on slot click.
@@ -45,23 +68,6 @@ InventoryTemplate template = InventoryTemplate.builder()
     .build();
 ```
 In this example, the first slot in the player's inventory will display whatever is in the player's actual inventory, but when clicked, will print out "Hello".
-
-
-## RateLimitedButton
-A button that decorates another `Button` to allow for enforcing rate limits. If the page is shared, this rate limit is shared among both users.
-An example of creating a `RateLimitedButton` is:
-```java
-Button base = GooeyButton.builder()
-    .display(new ItemStack(Items.DIAMOND))
-    .onClick(() -> System.out.println("Hello"))
-    .build();
-RateLimitedButton button = RateLimitedButton.builder()
-    .button(base)
-    .limit(3)
-    .interval(10, TimeUnit.SECONDS)
-    .build();
-```
-In this example, when the rate limited button is clicked it will print "Hello". This button will only allow for "Hello" to be printed 3 times every 10 seconds. If it is pressed more than 3 times, it will not execute the code.
 
 ## Custom Buttons
 You are able to implement custom buttons through the use of `ButtonBase`. This allows for storing any additional state and behaviour on the button itself and prevents any complex cases with the functional use of the API. An example of implementing this class is:
