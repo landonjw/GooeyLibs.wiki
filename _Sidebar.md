@@ -1,4 +1,5 @@
 * [Buttons](https://github.com/landonjw/GooeyLibs/wiki/Button)
 * [Templates](https://github.com/landonjw/GooeyLibs/wiki/Template)
 * [Pages](https://github.com/landonjw/GooeyLibs/wiki/Page)
+  * [Pagination](https://github.com/landonjw/GooeyLibs/wiki/Pagination)
 * [Self Updating Items](https://github.com/landonjw/GooeyLibs/wiki/Self-Updating-Items)
