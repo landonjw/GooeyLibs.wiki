@@ -55,6 +55,25 @@ RateLimitedButton button = RateLimitedButton.builder()
 ```
 In this example, when the rate limited button is clicked it will print "Hello world". This button will only allow for "Hello" to be printed 3 times every 10 seconds. If it is pressed more than 3 times, it will not execute the code.
 
+## Placeholder Buttons
+A `PlaceholderButton` is a special `Button` used for `LinkedPage`s. It is **not** recommended to use this outside of that purpose.
+This button functions as a button to be substituted by another button for pagination. For example, you want to fill pages with a large amount of items. You would define the area you want those items to population with `PlaceholderButtons`, and use the `LinkedPageHelper` to replace those buttons.
+
+You can specify a certain `Button` for the Placeholder to represent, in the case it is not replaced, or have it represented as an empty slot.
+
+An example of creating a `PlaceholderButton` is:
+```java
+PlaceholderButton placeholder1 = new PlaceholderButton(); // Creates a placeholder that will default to an empty slot with no functionality.
+
+GooeyButton base = GooeyButton.builder()
+    .display(new ItemStack(Items.DIAMOND))
+    .title("Hello")
+    .onClick(() -> System.out.println("Hello"))
+    .build();
+
+PlaceholderButton placeholder2 = new PlaceholderButton(base); // Creates a placeholder that will default to a diamond that prints "Hello".
+```
+
 ## InventoryListenerButton
 A button that is used to interact with the player's inventory while a Gooey Page is open. This should only be used in the `InventoryTemplate`.
 This will take on the display of the current inventory item but will allow for adding extra functionality on slot click.
