@@ -63,7 +63,7 @@ You can specify a certain `Button` for the Placeholder to represent, in the case
 
 An example of creating a `PlaceholderButton` is:
 ```java
-PlaceholderButton placeholder1 = new PlaceholderButton(); // Creates a placeholder that will default to an empty slot with no functionality.
+PlaceholderButton placeholder1 = new PlaceholderButton();
 
 GooeyButton base = GooeyButton.builder()
     .display(new ItemStack(Items.DIAMOND))
@@ -71,8 +71,11 @@ GooeyButton base = GooeyButton.builder()
     .onClick(() -> System.out.println("Hello"))
     .build();
 
-PlaceholderButton placeholder2 = new PlaceholderButton(base); // Creates a placeholder that will default to a diamond that prints "Hello".
+PlaceholderButton placeholder2 = new PlaceholderButton(base);
 ```
+The `PlaceholderButton` named `placeholder1` will default to an empty slot with no functionality when it is not replaced.
+The `PLaceholderButton` named `placeholder2` will default to a diamond that prints "Hello" when clicked, when it is not replaced. 
+
 
 ## InventoryListenerButton
 A button that is used to interact with the player's inventory while a Gooey Page is open. This should only be used in the `InventoryTemplate`.
