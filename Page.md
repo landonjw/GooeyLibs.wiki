@@ -34,24 +34,12 @@ Following the previous [example](https://github.com/landonjw/GooeyLibs/wiki/Page
 UIManager.openPageForcefully(player, page);
 ```
 
-## GooeyPage
+## Updating a Page
 
-An example of creating and sending a `GooeyPage` is:
-```java
-        GooeyPage gooeyPage = GooeyPage.builder()
-                .template(template) // Defines the template to be used on the page
-                .title("Hello") // Defines the title of the container
-                .onClose((action) -> { // Defines the functionality that should occur when the page is closed
-                    Page page = action.getPage();
-                    EntityPlayerMP player = action.getPlayer();
-                    // Statements
-                })
-                .onOpen((action) -> { // Defines the functionality that should occur when the page is opened
-                    Page page = action.getPage();
-                    EntityPlayerMP player = action.getPlayer();
-                    // Statements
-                })
-                .build();
+You can invoke `update` on a `PageBase` in order to have it update any changes to all players viewing the page.
+In default implementations, invoking the `setTitle` or `setTemplate` methods will also automatically update the page for all viewers.
 
-        UIManager.openUIForcefully((EntityPlayerMP) sender, gooeyPage);
-```
+## Page Synchronization
+
+Sharing a single page instance between several players will cause the page to be synchronized for both players.
+Sharing templates will additionally synchronize.
