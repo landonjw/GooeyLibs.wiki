@@ -18,7 +18,7 @@ Button button = GooeyButton.builder()
 ## Button Actions
 A `ButtonAction` object is instantiated any time a button is clicked in a Gooey interface, and is passed to the `onClick` method, providing context on who interacted with the button, where it was interacted with, and how it was interacted. 
 
-An example use of ButtonAction is
+An example use of `ButtonAction` is:
 ```java
 Button button = GooeyButton.builder()
         .display(new ItemStack(Items.DIAMOND))
