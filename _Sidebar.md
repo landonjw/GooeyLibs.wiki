@@ -1,5 +1,5 @@
 * [Buttons](https://github.com/landonjw/GooeyLibs/wiki/Button)
-  * [Creating a Button]()
+  * [Creating a Button](https://github.com/landonjw/GooeyLibs/wiki/Button#creating-a-button)
   * [Button Actions]()
   * [Rate Limiting]()
   * [Placeholder Buttons]()
