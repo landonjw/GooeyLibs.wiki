@@ -2,7 +2,7 @@ An `InventoryTemplate` is a special template that is used to represent the playe
 
 This template is often used in conjunction to [InventoryListenerButtons](https://github.com/landonjw/GooeyLibs/wiki/Button#player-inventory-listeners) in order to mock the users inventory with additional logic when clicked.
 
-When a page is opened with a defined `InventoryTemplate`, it will appear as though the users inventory has been modified, but it is purely client-side, and will be refreshed upon the container being closed.
+When a page is opened with a defined `InventoryTemplate`, it will appear as though the users inventory has been modified, but it is purely client-side, and the inventories original contents will be refreshed upon the container being closed.
 
 An example of using a `PlayerInventoryTemplate` is:
 ```java
