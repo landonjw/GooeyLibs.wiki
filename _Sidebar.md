@@ -1,4 +1,8 @@
 * [Buttons](https://github.com/landonjw/GooeyLibs/wiki/Button)
+  * [Creating a Button]()
+  * [Rate Limiting]()
+  * [Placeholder Buttons]()
+  * [Player Inventory Listeners]()
 * [Templates](https://github.com/landonjw/GooeyLibs/wiki/Template)
   * [Standard Templates](https://github.com/landonjw/GooeyLibs/wiki/Standard-Templates)
   * [Player Inventory Template](https://github.com/landonjw/GooeyLibs/wiki/Player-Inventory-Template)
