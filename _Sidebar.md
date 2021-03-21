@@ -14,7 +14,6 @@
   * [Hopper](https://github.com/landonjw/GooeyLibs/wiki/Template#hoppertemplate)
   * [Furnace](https://github.com/landonjw/GooeyLibs/wiki/Template#furnacetemplate)
   * [Player Inventory](https://github.com/landonjw/GooeyLibs/wiki/Template#inventorytemplate)
-  * [Updating a Template]()
 * [Pages](https://github.com/landonjw/GooeyLibs/wiki/Page)
   * [Creating a Page]()
   * [Page Actions]()
