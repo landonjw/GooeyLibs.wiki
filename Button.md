@@ -74,7 +74,8 @@ GooeyButton base = GooeyButton.builder()
 PlaceholderButton placeholder2 = new PlaceholderButton(base);
 ```
 The `PlaceholderButton` named `placeholder1` will default to an empty slot with no functionality when it is not replaced.
-The `PLaceholderButton` named `placeholder2` will default to a diamond that prints "Hello" when clicked, when it is not replaced. 
+
+The `PlaceholderButton` named `placeholder2` will default to a diamond that prints "Hello" when clicked, when it is not replaced. 
 
 
 ## InventoryListenerButton
