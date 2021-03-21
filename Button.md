@@ -1,38 +1,36 @@
 A button represents an item on the page, and can have behavior that will be invoked when the button is clicked.
 These can be reused several times on several different pages, and is encouraged to do so.
 
+## Creating a Button
+The default implementation of a `Button` in GooeyLibs is `GooeyButton`.
+These buttons allow you to specify methods that are invoked when the button is clicked, and how the button should appear on the interface.
+
+An example of creating a `GooeyButton` is:
+```java
+Button button = GooeyButton.builder()
+        .display(new ItemStack(Items.DIAMOND)) // Makes the item take on the appearance of a diamond
+        .title("Hello") // Makes the title of the button "Hello"
+        .lore(Arrays.asList("Line 1", "Line 2")) // Specifies the lore lines of the item.
+        .onClick(() -> doStuff()) // Makes the button invoke doStuff when it is clicked.
+        .build();
+```
+
 ## ButtonAction
-A button action is instantiated any time a button is clicked in a Gooey interface. This provides context to button's `onClick` methods.
+A button action is instantiated any time a button is clicked in a Gooey interface, and is passed to the `onClick` method, providing context. 
+
 An example use of ButtonAction is
 ```java
 Button button = GooeyButton.builder()
         .display(new ItemStack(Items.DIAMOND))
         .onClick((action) -> {
-            EntityPlayerMP player = action.getPlayer();
-            ClickType clickType = action.getClickType();
-            Button button = action.getButton();
-            Page page = action.getPage();
+            EntityPlayerMP player = action.getPlayer(); // The player who clicked the button
+            ClickType clickType = action.getClickType(); // The type of click on the button
+            Button button = action.getButton(); // The button instance
+            Page page = action.getPage(); // The page the button was on when clicked
             // Do Stuff
         })
         .build();
 ```
-
-
-## GooeyButton
-The base button implementation in GooeyLibs.
-An example of the creation of a `GooeyButton` is:
-```java
-Button button = GooeyButton.builder()
-        .display(new ItemStack(Items.DIAMOND))
-        .title("Hello")
-        .lore(Arrays.asList("Line 1", "Line 2"))
-        .onClick(() -> doStuff())
-        .build();
-```
-This button will look like the image below, and invoke `doStuff()` when the button is clicked.
-
-![Picture of resulting button](https://i.imgur.com/yrMVPcV.png)
-
 
 ## InventoryListenerButton
 A button that is used to interact with the player's inventory while a Gooey Page is open. This should only be used in the `InventoryTemplate`.
