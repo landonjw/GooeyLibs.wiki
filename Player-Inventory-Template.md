@@ -1,4 +1,4 @@
-An `InventoryTemplate` is a special template that is used to represent the player's inventory on a `Page`. This has an identical builder to the `ChestTemplate`.
+An `InventoryTemplate` is a special template that is used to represent the player's inventory on a `Page`. This has an identical builder to the [ChestTemplate](https://github.com/landonjw/GooeyLibs/wiki/Standard-Templates#chesttemplate).
 
 An example of using a `PlayerInventoryTemplate` is:
 ```java
