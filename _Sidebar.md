@@ -4,7 +4,7 @@
   * [Rate Limiting](https://github.com/landonjw/GooeyLibs/wiki/Button#rate-limiting)
   * [Placeholder Buttons](https://github.com/landonjw/GooeyLibs/wiki/Button#placeholder-buttons)
   * [Player Inventory Listeners](https://github.com/landonjw/GooeyLibs/wiki/Button#player-inventory-listeners)
-  * [Updating a Button]()
+  * [Updating a Button](https://github.com/landonjw/GooeyLibs/wiki/Button#updating-a-button)
   * [Custom Buttons](https://github.com/landonjw/GooeyLibs/wiki/Button#custom-buttons)
 * [Templates](https://github.com/landonjw/GooeyLibs/wiki/Template)
   * [Standard Templates](https://github.com/landonjw/GooeyLibs/wiki/Standard-Templates)
