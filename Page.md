@@ -52,7 +52,7 @@ You define an area you want to paginate with `PlaceholderButtons` on a `Template
 You can optionally add a `LinkedPage.Builder` to define the page properties of the `LinkedPages`.
 
 An example of pagination would be:
-```
+```java
         List<Button> buttons = new ArrayList<>();
         for (int i = 0; i < 100; i++) {
             Button button = GooeyButton.builder()
