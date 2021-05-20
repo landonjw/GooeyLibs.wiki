@@ -43,3 +43,48 @@ In default implementations, invoking the `setTitle` or `setTemplate` methods wil
 
 Sharing a single page instance between several players will cause the page to be synchronized for both players.
 Sharing templates will additionally synchronize.
+
+## Pagination
+
+Pagination is primarily done through the `PaginationHelper` class.
+You define an area you want to paginate with `PlaceholderButtons` on a `Template`, and supply a list of buttons to `PaginationHelper#createPagesFromPlaceholders`, and it will automatically generate and link together a series of `LinkedPage`, returning the first page created. These `LinkedPage`s essentially act as a doubley-linked list of Pages, allowing you to traverse with `getNext` and `getPrevious`.
+
+You can optionally add a `LinkedPage.Builder` to define the page properties of the `LinkedPages`.
+
+An example of pagination would be:
+```
+        List<Button> buttons = new ArrayList<>();
+        for (int i = 0; i < 100; i++) {
+            Button button = GooeyButton.builder()
+                    .display(new ItemStack(Item.getItemById(100 + i)))
+                    .build();
+            buttons.add(button);
+        }
+
+        GooeyButton filler = GooeyButton.builder()
+                .display(new ItemStack(Blocks.STAINED_GLASS_PANE, 1, EnumDyeColor.BLUE.getMetadata()))
+                .build();
+
+        LinkedPageButton previous = LinkedPageButton.builder()
+                .title("Previous")
+                .display(new ItemStack(Items.DIAMOND))
+                .linkType(LinkType.Previous)
+                .build();
+
+        LinkedPageButton next = LinkedPageButton.builder()
+                .title("Next")
+                .display(new ItemStack(Items.DIAMOND))
+                .linkType(LinkType.Next)
+                .build();
+
+        PlaceholderButton placeholder = new PlaceholderButton();
+
+        ChestTemplate template = ChestTemplate.builder(6)
+                .rectangle(1, 1, 4, 7, placeholder)
+                .fill(filler)
+                .set(5, 3, previous)
+                .set(5, 5, next)
+                .build();
+
+        LinkedPage firstPage = PaginationHelper.createPagesFromPlaceholders(template, buttons, null);
+```
