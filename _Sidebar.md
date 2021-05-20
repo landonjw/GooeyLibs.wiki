@@ -20,4 +20,4 @@
   * [Sending a Page](https://github.com/landonjw/GooeyLibs/wiki/Page#sending-a-page)
   * [Updating a Page](https://github.com/landonjw/GooeyLibs/wiki/Page#updating-a-page)
   * [Page Synchronization](https://github.com/landonjw/GooeyLibs/wiki/Page#page-synchronization)
-  * [Pagination]()
+  * [Pagination](https://github.com/landonjw/GooeyLibs/wiki/Page#pagination)
